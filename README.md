@@ -1,7 +1,7 @@
 # KLinux
 
-**데스크톱은 macOS처럼, 서버는 RHEL처럼.**
-KLinux는 Debian을 바탕으로 한국어 환경, macOS 스타일 데스크톱, RHEL·SUSE 스타일 서버 기능, Zero Trust 보안, 그리고 이 PC 안에서만 동작하는 AI 비서 **케이**를 한데 묶은 리눅스 배포판입니다.
+**가볍고 단정한 데스크톱, 든든한 서버 기능.**
+KLinux는 Debian을 바탕으로 한국어 환경, 단정한 데스크톱, 기업용 서버 기능, Zero Trust 보안, 그리고 이 PC 안에서만 동작하는 AI 비서 **케이**를 한데 묶은 리눅스 배포판입니다.
 
 > ⚠️ **개발 중 미리보기(Preview)** 입니다. 시험용으로만 쓰세요. 실제 업무 서버나 중요한 데이터가 있는 PC에는 아직 권하지 않습니다.
 
@@ -51,7 +51,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 |---|---|
 | 한글 | fcitx5 한글 입력기, Noto CJK 폰트, 한국어 로캘, 서울 시간대 |
 | 성능 | zram 압축 스왑, BBR, 장치별 I/O 스케줄러, earlyoom, 저지연 커널 옵션 |
-| 데스크톱 | XFCE 기반 macOS 스타일: 전역 메뉴바, 독, 동그란 창 버튼, 둥근 모서리 |
+| 데스크톱 | XFCE 기반: 전역 메뉴바, 독, 동그란 창 버튼, 둥근 모서리 |
 | 기본 보안 | firewalld 기본 차단, AppArmor, 커널 하드닝, auditd, fail2ban, 자동 보안 업데이트 |
 | 서버 기능 | `klinux-server`: Cockpit, Podman, KVM, OpenSCAP, fapolicyd, Pacemaker, eBPF, 암호화 정책, Ansible 역할 4개 |
 | Zero Trust | `klinux-zerotrust`: 공개키+OTP, 기본 거부 방화벽·WireGuard 관리망, USBGuard, 감사 규칙 |
@@ -66,7 +66,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 
 | 판 | amd64 (PC, BIOS+UEFI) | arm64 (ARM 서버·노트북·가상 머신, UEFI) |
 |---|---|---|
-| **데스크톱판** | macOS 스타일 데스크톱 + 케이 + 서버 기능 | 같음 (Windows 프로그램은 box64 번역으로 실험 지원) |
+| **데스크톱판** | 단정한 데스크톱 + 케이 + 서버 기능 | 같음 (Windows 프로그램은 box64 번역으로 실험 지원) |
 | **서버판** | X Window 없이 서버 기능만 (글자 화면에서도 한글 표시) | 같음 |
 
 - **Debian 13** 기반 (커널 6.12, OpenSSL 3.5, XFCE 4.20)
@@ -87,20 +87,20 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
   검증된 것은 이 암호화 모듈이며, **KLinux 배포판 전체가 FIPS 인증을 받은 것은 아닙니다.**
 - 시스템 전체 암호화 정책에 `FIPS` 단계 추가, Zero Trust 와 FIPS 동시 사용
 
-### RHEL · SUSE 스타일 서버 기능
+### 기업용 서버 기능
 
 | 기능 | KLinux | 명령 |
 |---|---|---|
 | 웹 콘솔·컨테이너·가상화 | Cockpit, Podman/Buildah/Skopeo, KVM | `klinux-server enable cockpit / podman / kvm` |
 | 보안 규정 점검 | OpenSCAP + 실패 항목 **해결 스크립트(bash·Ansible) 자동 생성** | `klinux-server scan standard` |
-| 점검 보고서 (Insights 대체) | lynis + debsecan, **여러 서버 모아 점검**, 케이가 쉬운 말로 설명 | `klinux-server insights / fleet / explain` |
-| 자동화 (System Roles 대체) | Ansible 역할 **14개** (사용자·SSH·암호화/FIPS·인증서·LVM·로그·감사·Podman·패치 …) | `klinux-server roles` |
-| 스냅샷 (SUSE Snapper) | Btrfs + Snapper: 업데이트 전후 자동 스냅샷, **한 명령으로 되돌리기**, **부트 메뉴에서 스냅샷으로 부팅** | `klinux-snapshot last-update-undo` |
-| 글자 화면 설정 (SUSE YaST) | 키보드로 쓰는 관리 화면 (서버판·SSH) | `sudo klinux-setup` |
-| 무인 설치 (AutoYaST) | 여러 대를 같은 설정으로 설치하는 파일 생성 | `klinux-server autoinstall` |
+| 시스템 점검 보고서 | lynis + debsecan, **여러 서버 모아 점검**, 케이가 쉬운 말로 설명 | `klinux-server insights / fleet / explain` |
+| 여러 서버 설정 자동화 | Ansible 역할 **14개** (사용자·SSH·암호화/FIPS·인증서·LVM·로그·감사·Podman·패치 …) | `klinux-server roles` |
+| 시스템 스냅샷 | Btrfs + Snapper: 업데이트 전후 자동 스냅샷, **한 명령으로 되돌리기**, **부트 메뉴에서 스냅샷으로 부팅** | `klinux-snapshot last-update-undo` |
+| 글자 화면 설정 도구 | 키보드로 쓰는 관리 화면 (서버판·SSH) | `sudo klinux-setup` |
+| 여러 대 무인 설치 | 여러 대를 같은 설정으로 설치하는 파일 생성 | `klinux-server autoinstall` |
 | 저장소 | **Stratis**(원본에서 빌드), **VDO**(중복 제거·압축), LVM 씬 프로비저닝 | `klinux-server enable stratis` |
 | 고가용성 | Pacemaker/Corosync + OCFS2·DRBD·SBD | `klinux-server enable cluster` |
-| Windows 프로그램 (ReactOS 처럼) | .exe 더블클릭 → 처음 한 번 Wine 설치 후 실행 | `klinux-server enable windows` |
+| Windows 프로그램 실행 | .exe 더블클릭 → 처음 한 번 Wine 설치 후 실행 | `klinux-server enable windows` |
 
 ## 직접 빌드하기
 
