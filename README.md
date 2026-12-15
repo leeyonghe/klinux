@@ -81,8 +81,20 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 - KLinux 사용법은 내장 안내서에서 찾아 답하고, 앱 열기·검색·소리·타이머 같은 **허용된 동작만** 합니다. 끄기·다시 시작은 항상 확인합니다.
 - AI·음성 모델(약 1.5GB)은 처음 쓸 때 `klinux-ai setup` 으로 한 번 받습니다.
 
+### 데스크톱 편의 기능
+
+| 기능 | 내용 | 명령 |
+|---|---|---|
+| 앱 스토어 | Debian 패키지 + Flathub 앱을 한 화면에서. Snap 앱도 한 번에 추가 | `klinux-store`, `sudo klinux-store snap` |
+| 전원 관리 | 전원 연결: 성능 / 배터리: 절전 자동 전환 | `klinux-power` |
+| 주변 기기 | 블루투스, 네트워크 프린터·스캐너 기본 사용 가능 | |
+| 개인 파일 백업 | 외장 디스크·NAS 에 암호화·중복 제거 백업, 파일 하나만 복원 | `klinux-backup init / now / restore` |
+| 펌웨어·디스크 | BIOS·SSD 펌웨어 업데이트, 디스크 고장 예고 알림 | `fwupdmgr`, `smartctl` |
+| 원격 데스크톱 | Windows '원격 데스크톱 연결'로 접속 (기본 꺼짐) | `sudo klinux-server enable rdp` |
+
 ### 보안
 
+- **개인정보 보호**: 브라우저 격리(firejail), Wi-Fi 마다 다른 MAC 주소, DNS 암호화(`sudo klinux-server enable private-dns`)
 - **FIPS 140-3 검증 모듈**: NIST CMVP 인증서 #5586 의 **OpenSSL FIPS Provider 3.5.9** 를 원본 소스에서 보안 정책대로 빌드해 넣었습니다. `sudo klinux-server fips enable` 로 켭니다.
   검증된 것은 이 암호화 모듈이며, **KLinux 배포판 전체가 FIPS 인증을 받은 것은 아닙니다.**
 - 시스템 전체 암호화 정책에 `FIPS` 단계 추가, Zero Trust 와 FIPS 동시 사용
@@ -100,6 +112,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 | 여러 대 무인 설치 | 여러 대를 같은 설정으로 설치하는 파일 생성 | `klinux-server autoinstall` |
 | 저장소 | **Stratis**(원본에서 빌드), **VDO**(중복 제거·압축), LVM 씬 프로비저닝 | `klinux-server enable stratis` |
 | 고가용성 | Pacemaker/Corosync + OCFS2·DRBD·SBD | `klinux-server enable cluster` |
+| 모니터링·다른 배포판 앱 | Prometheus node exporter (기본 꺼짐), distrobox | `klinux-server enable monitoring` |
 | Windows 프로그램 실행 | .exe 더블클릭 → 처음 한 번 Wine 설치 후 실행 | `klinux-server enable windows` |
 
 ## 직접 빌드하기
