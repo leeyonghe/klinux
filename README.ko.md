@@ -15,12 +15,14 @@ KLinux는 Debian을 바탕으로 한국어 환경, 단정한 데스크톱, 기�
 
 | 버전 | 기반 | 상태 | 내용 |
 |---|---|---|---|
-| **1.1 미리보기** | Debian 13 (trixie) | **데스크톱판 x86_64 지금 받을 수 있음** · 서버판·ARM64 곧 공개 | 디스크 설치, macOS/Windows 모양, FIPS 140-3 모듈, AI 비서 케이 등 ([아래](#11-미리보기에-들어가는-기능-준비-중)) |
+| **1.1 미리보기** | Debian 13 (trixie) | **데스크톱판·서버판 x86_64 지금 받을 수 있음** · ARM64 곧 공개 | 디스크 설치, 두 가지 화면 모양, FIPS 140-3 모듈, AI 비서 케이 등 ([아래](#11-미리보기에-들어가는-기능-준비-중)) |
 | **1.0 미리보기** | Debian 12 (bookworm) | 지원 종료 (1.1 로 대체) | PC(amd64) 데스크톱 Live ISO |
 
 ## 다운로드
 
-**1.1 미리보기 데스크톱판 x86_64 (권장):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (약 2.0GB, 케이 포함. AI 모델은 처음 쓸 때 받음), `SHA256SUMS` 로 확인.
+**1.1 미리보기 데스크톱판 x86_64 (권장):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (약 2.0GB, 케이 포함. AI 모델은 처음 쓸 때 받음)
+
+**1.1 미리보기 서버판 x86_64:** 같은 페이지 — `KLinux-20261215-2223-server-amd64.iso` (약 1.8GB, 그래픽 데스크톱 없음, 글자 화면 설치 프로그램). 두 파일 모두 `SHA256SUMS` 로 확인.
 
 **Docker 이미지 (서버 도구, x86_64·ARM64):** [lyhdra99/klinux](https://hub.docker.com/r/lyhdra99/klinux) — Debian 13 에 KLinux 명령, OpenSCAP, Ansible, lynis 를 담았습니다.
 
@@ -71,7 +73,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 
 ## 1.1 미리보기에 들어가는 기능 (준비 중)
 
-**1.1 데스크톱판 x86_64 는 케이를 포함해 지금 받을 수 있습니다.** 서버판·ARM64 판은 이어서 공개합니다.
+**1.1 데스크톱판(케이 포함)과 서버판 x86_64 를 지금 받을 수 있습니다.** ARM64 판은 이어서 공개합니다.
 
 ### 판과 아키텍처
 
@@ -90,14 +92,14 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 - **Super+Space** 로 부르고, 터미널·SSH·서버판에서는 **`kei`** (또는 `케이`) 로 대화합니다.
 - 한국어·영어·중국어·일본어로 **듣고(whisper.cpp) 말합니다(espeak-ng)**.
 - KLinux 사용법은 내장 안내서에서 찾아 답하고, 앱 열기·검색·소리·타이머 같은 **허용된 동작만** 합니다. 끄기·다시 시작은 항상 확인합니다.
-- 글쓰기 모드: `kei --spell`(맞춤법), `kei --lecture`(강의 문체 다듬기). 작은 글쓰기 전용 모델을 따로 씁니다.
+- 글쓰기 모드: `kei --spell`(맞춤법 고치기). `kei --lecture`(강의 문체)와 `kei --formal`(영어·중국어·일본어 격식체)은 베타입니다. 작은 글쓰기 전용 모델(Qwen2.5-1.5B)을 `klinux-ai setup write` 로 받아 씁니다.
 - AI·음성 모델(약 1.5GB)은 처음 쓸 때 `klinux-ai setup` 으로 한 번 받습니다.
 
 ### 데스크톱 편의 기능
 
 | 기능 | 내용 | 명령 |
 |---|---|---|
-| 화면 모양 | macOS 모양(위쪽 메뉴바·독, WhiteSur)과 Windows 모양(아래쪽 작업 표시줄·시작 메뉴, Fluent)을 명령 하나로 전환, 밝게/어둡게 | `klinux-look mac / windows / dark` |
+| 화면 모양 | 위쪽 메뉴바·독 모양(WhiteSur 테마)과 아래쪽 작업 표시줄·시작 메뉴 모양(Fluent 테마)을 명령 하나로 전환. 설치 뒤 처음 로그인하면 고르는 창이 뜸 | `klinux-look mac / windows` |
 | 앱 스토어 | Debian 패키지 + Flathub 앱을 한 화면에서. Snap 앱도 한 번에 추가 | `klinux-store`, `sudo klinux-store snap` |
 | 전원 관리 | 전원 연결: 성능 / 배터리: 절전 자동 전환 | `klinux-power` |
 | 주변 기기 | 블루투스, 네트워크 프린터·스캐너 기본 사용 가능 | |

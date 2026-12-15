@@ -15,12 +15,14 @@ KLinux is a Debian-based Linux distribution that bundles a Korean-first environm
 
 | Version | Base | Status | Contents |
 |---|---|---|---|
-| **1.1 preview** | Debian 13 (trixie) | **Desktop x86_64 available now** · server edition and ARM64 coming soon | Disk installer, macOS/Windows looks, FIPS 140-3 module, AI assistant K and more ([below](#coming-in-the-11-preview-in-preparation)) |
+| **1.1 preview** | Debian 13 (trixie) | **Desktop and Server x86_64 available now** · ARM64 coming soon | Disk installer, two desktop looks, FIPS 140-3 module, AI assistant K and more ([below](#coming-in-the-11-preview-in-preparation)) |
 | **1.0 preview** | Debian 12 (bookworm) | End of life (superseded by 1.1) | PC (amd64) desktop Live ISO |
 
 ## Download
 
-**1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (about 2.0 GB, includes K; its AI model is downloaded on first use), checked with `SHA256SUMS`.
+**1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (about 2.0 GB, includes K; its AI model is downloaded on first use)
+
+**1.1 preview, Server x86_64:** same page — `KLinux-20261215-2223-server-amd64.iso` (about 1.8 GB, no graphical desktop, text installer). Check both with `SHA256SUMS`.
 
 **Docker image (server tools, x86_64 and ARM64):** [lyhdra99/klinux](https://hub.docker.com/r/lyhdra99/klinux) — Debian 13 with the KLinux commands, OpenSCAP, Ansible and lynis.
 
@@ -71,7 +73,7 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 
 ## Coming in the 1.1 preview (in preparation)
 
-**The Desktop x86_64 build of 1.1 is available now, including K.** The server edition and ARM64 builds follow in later updates.
+**The Desktop (with K) and Server builds of 1.1 for x86_64 are available now.** ARM64 builds follow.
 
 ### Editions and architectures
 
@@ -90,14 +92,14 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 - Open it with **Super+Space**; in a terminal, over SSH or on the server edition, chat with **`kei`** (or `케이`).
 - **Listens (whisper.cpp) and speaks (espeak-ng)** in Korean, English, Chinese and Japanese.
 - Answers KLinux how-to questions from a built-in guide and performs **only allowed actions** such as opening apps, searching, volume and timers. Shutdown and restart always ask first.
-- Writing mode: `kei --spell` (spelling) and `kei --lecture` (lecture-style rewriting), using a separate small model.
+- Writing mode: `kei --spell` (spelling correction), plus `kei --lecture` (lecture style) and `kei --formal` (formal English, Chinese, Japanese) as beta, using a separate small model (Qwen2.5-1.5B, downloaded with `klinux-ai setup write`).
 - The AI and voice models (about 1.5 GB) are downloaded once on first use with `klinux-ai setup`.
 
 ### Desktop conveniences
 
 | Feature | Details | Command |
 |---|---|---|
-| Look | Switch between a macOS-style look (top menu bar and dock, WhiteSur) and a Windows-style look (bottom taskbar and start menu, Fluent) with one command; light or dark | `klinux-look mac / windows / dark` |
+| Look | Two looks switched with one command: top menu bar and dock (WhiteSur theme), or bottom taskbar and start menu (Fluent theme). A chooser appears after installation | `klinux-look mac / windows` |
 | App store | Debian packages + Flathub apps in one place; Snap apps can be added in one step | `klinux-store`, `sudo klinux-store snap` |
 | Power | Performance on AC power, power saving on battery, switched automatically | `klinux-power` |
 | Devices | Bluetooth and network printers/scanners work out of the box | |
