@@ -15,12 +15,18 @@ KLinux is a Debian-based Linux distribution that bundles a Korean-first environm
 
 | Version | Base | Status | Contents |
 |---|---|---|---|
-| **1.1 preview** | Debian 13 (trixie) | **Desktop x86_64 available now** · server edition and ARM64 coming soon | Disk installer, macOS/Windows looks, FIPS 140-3 module and more ([below](#coming-in-the-11-preview-in-preparation)). The AI assistant K's model arrives in an update |
+| **1.1 preview** | Debian 13 (trixie) | **Desktop x86_64 available now** · server edition and ARM64 coming soon | Disk installer, macOS/Windows looks, FIPS 140-3 module, AI assistant K and more ([below](#coming-in-the-11-preview-in-preparation)) |
 | **1.0 preview** | Debian 12 (bookworm) | End of life (superseded by 1.1) | PC (amd64) desktop Live ISO |
 
 ## Download
 
-**1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-0617-desktop-amd64.iso` (about 2.0 GB), checked with `SHA256SUMS`.
+**1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (about 2.0 GB, includes K; its AI model is downloaded on first use), checked with `SHA256SUMS`.
+
+**Docker image (server tools, x86_64 and ARM64):** [lyhdra99/klinux](https://hub.docker.com/r/lyhdra99/klinux) — Debian 13 with the KLinux commands, OpenSCAP, Ansible and lynis.
+
+```bash
+docker run --rm -it lyhdra99/klinux
+```
 
 The older 1.0 preview is still on the [v1.0-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.0-preview) page; its details follow.
 
@@ -65,7 +71,7 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 
 ## Coming in the 1.1 preview (in preparation)
 
-**The Desktop x86_64 build of 1.1 is available now.** The server edition and ARM64 builds, and K's AI model, follow in later updates.
+**The Desktop x86_64 build of 1.1 is available now, including K.** The server edition and ARM64 builds follow in later updates.
 
 ### Editions and architectures
 

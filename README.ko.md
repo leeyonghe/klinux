@@ -15,12 +15,18 @@ KLinux는 Debian을 바탕으로 한국어 환경, 단정한 데스크톱, 기�
 
 | 버전 | 기반 | 상태 | 내용 |
 |---|---|---|---|
-| **1.1 미리보기** | Debian 13 (trixie) | **데스크톱판 x86_64 지금 받을 수 있음** · 서버판·ARM64 곧 공개 | 디스크 설치, macOS/Windows 모양, FIPS 140-3 모듈 등 ([아래](#11-미리보기에-들어가는-기능-준비-중)). AI 비서 케이의 AI 모델은 업데이트로 추가 |
+| **1.1 미리보기** | Debian 13 (trixie) | **데스크톱판 x86_64 지금 받을 수 있음** · 서버판·ARM64 곧 공개 | 디스크 설치, macOS/Windows 모양, FIPS 140-3 모듈, AI 비서 케이 등 ([아래](#11-미리보기에-들어가는-기능-준비-중)) |
 | **1.0 미리보기** | Debian 12 (bookworm) | 지원 종료 (1.1 로 대체) | PC(amd64) 데스크톱 Live ISO |
 
 ## 다운로드
 
-**1.1 미리보기 데스크톱판 x86_64 (권장):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-0617-desktop-amd64.iso` (약 2.0GB), `SHA256SUMS` 로 확인.
+**1.1 미리보기 데스크톱판 x86_64 (권장):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (약 2.0GB, 케이 포함. AI 모델은 처음 쓸 때 받음), `SHA256SUMS` 로 확인.
+
+**Docker 이미지 (서버 도구, x86_64·ARM64):** [lyhdra99/klinux](https://hub.docker.com/r/lyhdra99/klinux) — Debian 13 에 KLinux 명령, OpenSCAP, Ansible, lynis 를 담았습니다.
+
+```bash
+docker run --rm -it lyhdra99/klinux
+```
 
 이전 1.0 미리보기는 [v1.0-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.0-preview) 에 남아 있으며, 아래는 1.0 안내입니다.
 
@@ -65,7 +71,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 
 ## 1.1 미리보기에 들어가는 기능 (준비 중)
 
-**1.1 데스크톱판 x86_64 는 지금 받을 수 있습니다.** 서버판·ARM64 판과 케이의 AI 모델은 이어서 업데이트로 공개합니다.
+**1.1 데스크톱판 x86_64 는 케이를 포함해 지금 받을 수 있습니다.** 서버판·ARM64 판은 이어서 공개합니다.
 
 ### 판과 아키텍처
 
