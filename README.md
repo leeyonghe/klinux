@@ -121,5 +121,7 @@ ISO 를 만드는 설정과 스크립트(Debian live-build, Docker 로 빌드)�
 
 ## 라이선스
 
+KLinux 가 직접 만든 부분(빌드 스크립트, 설정, `klinux-*` 명령, 케이 등)은 **GPL-3.0-or-later** 입니다. 전문은 [LICENSE](LICENSE), 저작권과 포함 소프트웨어 목록은 [NOTICE](NOTICE) 에 있습니다.
+
 KLinux 는 Debian 패키지로 구성되며, 포함된 각 소프트웨어는 해당 프로젝트의 라이선스를 따릅니다.
-원본에서 빌드해 넣은 구성 요소: OpenSSL FIPS Provider (Apache-2.0), llama.cpp·whisper.cpp (MIT), Qwen3 (Apache-2.0), Stratis (MPL-2.0 / Apache-2.0), grub-btrfs (GPL-3.0).
+원본에서 빌드해 넣은 구성 요소: OpenSSL FIPS Provider (Apache-2.0), llama.cpp·whisper.cpp (MIT), Qwen3 (Apache-2.0), Stratis (MPL-2.0 / Apache-2.0), grub-btrfs (GPL-3.0), WhiteSur 테마 (MIT / GPL-3.0).

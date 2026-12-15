@@ -1,0 +1,26 @@
+KLinux
+Copyright (C) 2026 David Lee
+
+KLinux 가 직접 만든 부분(빌드 스크립트, live-build 설정, klinux-* 명령, kei·klinux-assistant,
+Ansible 역할, 브랜딩 그림, 강의용 문서)은 GNU General Public License 버전 3 또는
+(선택에 따라) 그 이후 버전(GPL-3.0-or-later)으로 배포합니다. 전문은 LICENSE 파일에 있습니다.
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version. This program is distributed in the hope
+that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+포함하거나 빌드 때 받아 넣는 다른 프로젝트는 각자의 라이선스를 따릅니다:
+- Debian 패키지 전체                     각 패키지의 /usr/share/doc/<패키지>/copyright
+- WhiteSur GTK 테마·배경                 MIT        (macos/, ISO 의 /usr/share/doc/klinux-whitesur)
+- WhiteSur 아이콘·커서, Fluent 테마·아이콘  GPL-3.0    (macos/, windows/)
+- Dash to Panel, ArcMenu (GNOME 확장)    GPL-2.0-or-later (windows/extensions, KLinux ISO 에는 넣지 않음)
+- grub-btrfs                            GPL-3.0
+- OpenSSL FIPS Provider 3.5.9           Apache-2.0
+- Stratis (stratisd / stratis-cli)      MPL-2.0 / Apache-2.0
+- llama.cpp, whisper.cpp                MIT
+- Qwen3-1.7B, Qwen2.5-1.5B-Instruct     Apache-2.0 (모델은 ISO 에 넣지 않고 처음 쓸 때 받음)
+- Whisper 음성 인식 모델                 MIT
+Apple, macOS, Microsoft, Windows 는 각 회사의 상표이며 KLinux 는 이들 회사와 관계가 없습니다.
+KLinux 에는 Apple·Microsoft 의 로고, 글꼴, 배경화면이 들어 있지 않습니다.
