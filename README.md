@@ -15,12 +15,14 @@ KLinux is a Debian-based Linux distribution that bundles a Korean-first environm
 
 | Version | Base | Status | Contents |
 |---|---|---|---|
-| **1.0 preview** | Debian 12 (bookworm) | **Available now** | PC (amd64) desktop Live ISO |
-| **1.1 preview** | Debian 13 (trixie) | **In preparation** (being built and tested) | Desktop and server editions × amd64 and arm64, disk installer, AI assistant K, FIPS 140-3 module and more ([below](#coming-in-the-11-preview-in-preparation)) |
+| **1.1 preview** | Debian 13 (trixie) | **Desktop x86_64 available now** · server edition and ARM64 coming soon | Disk installer, macOS/Windows looks, FIPS 140-3 module and more ([below](#coming-in-the-11-preview-in-preparation)). The AI assistant K's model arrives in an update |
+| **1.0 preview** | Debian 12 (bookworm) | End of life (superseded by 1.1) | PC (amd64) desktop Live ISO |
 
-## Download (1.0 preview)
+## Download
 
-Get the ISO from the [**Releases**](https://github.com/leeyonghe/klinux/releases/tag/v1.0-preview) page.
+**1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-0617-desktop-amd64.iso` (about 2.0 GB), checked with `SHA256SUMS`.
+
+The older 1.0 preview is still on the [v1.0-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.0-preview) page; its details follow.
 
 | Item | Details |
 |---|---|
@@ -63,7 +65,7 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 
 ## Coming in the 1.1 preview (in preparation)
 
-The features below are built and being tested. **They are not in the 1.0 release available today**; they will ship with the 1.1 preview.
+**The Desktop x86_64 build of 1.1 is available now.** The server edition and ARM64 builds, and K's AI model, follow in later updates.
 
 ### Editions and architectures
 
