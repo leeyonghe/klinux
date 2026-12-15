@@ -1,100 +1,112 @@
 # KLinux
 
 **데스크톱은 macOS처럼, 서버는 RHEL처럼.**
-KLinux는 Debian 12(bookworm)를 바탕으로 한국어 환경, macOS 스타일 데스크톱, RHEL 스타일 서버 기능과 Zero Trust 보안 도구를 한데 묶은 리눅스 배포판입니다.
+KLinux는 Debian을 바탕으로 한국어 환경, macOS 스타일 데스크톱, RHEL·SUSE 스타일 서버 기능, Zero Trust 보안, 그리고 이 PC 안에서만 동작하는 AI 비서 **케이**를 한데 묶은 리눅스 배포판입니다.
 
 > ⚠️ **개발 중 미리보기(Preview)** 입니다. 시험용으로만 쓰세요. 실제 업무 서버나 중요한 데이터가 있는 PC에는 아직 권하지 않습니다.
 
 - 소개 페이지: https://klinux.store
 - 만드는 과정(강의): [1강 배포판 만들기](https://leeblog.store/post/329/) · [2강 로고](https://leeblog.store/post/330/) · [3강 데스크톱 디자인](https://leeblog.store/post/332/)
 
-## 다운로드
+## 버전
 
-[**Releases**](https://github.com/leeyonghe/klinux/releases) 페이지에서 최신 ISO 를 받으세요.
+| 버전 | 기반 | 상태 | 내용 |
+|---|---|---|---|
+| **1.0 미리보기** | Debian 12 (bookworm) | **지금 받을 수 있음** | PC(amd64) 데스크톱 Live ISO |
+| **1.1 미리보기** | Debian 13 (trixie) | **준비 중** (만들어서 시험 중) | 데스크톱판·서버판 × amd64·arm64, 디스크 설치, AI 비서 케이, FIPS 140-3 등 ([아래](#11-미리보기에-들어가는-기능-준비-중)) |
+
+## 다운로드 (1.0 미리보기)
+
+[**Releases**](https://github.com/leeyonghe/klinux/releases/tag/v1.0-preview) 페이지에서 ISO 를 받으세요.
 
 | 항목 | 내용 |
 |---|---|
-| 파일 | `KLinux-<빌드날짜>-amd64.iso` (약 1.5GB) |
+| 파일 | `KLinux-20261213-1436-amd64.iso` (약 1.5GB) |
 | 지원 PC | 64비트 x86_64, UEFI 와 BIOS 모두 부팅 |
 | 기반 | Debian 12 (bookworm), 커널 6.1 |
 | 형태 | Live ISO (설치 없이 바로 실행) |
 
-### 받은 파일 확인 (권장)
-
-Release 에 함께 올린 `SHA256SUMS` 와 비교합니다.
+받은 파일은 함께 올린 `SHA256SUMS` 로 확인하세요.
 
 ```bash
-# Linux / macOS
-sha256sum -c SHA256SUMS
+sha256sum -c SHA256SUMS                                  # Linux / macOS
 ```
-
 ```powershell
-# Windows PowerShell
-Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256
+Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 ```
 
-## 실행 방법
+### 실행 방법
 
-1. **USB 로 실행**: [balenaEtcher](https://etcher.balena.io/) 또는 `dd` 로 ISO 를 USB 에 쓰고, 그 USB 로 부팅합니다.
+1. **USB 로 실행**: [balenaEtcher](https://etcher.balena.io/) 또는 `dd` 로 ISO 를 USB 에 쓰고 그 USB 로 부팅합니다.
    ```bash
    sudo dd if=KLinux-*-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync   # sdX 는 USB 장치
    ```
-2. **가상 머신으로 실행**: Hyper-V(2세대, 보안 부팅 끔), VirtualBox, KVM 에 ISO 를 연결해 부팅합니다. 메모리 4GB 이상을 권합니다.
+2. **가상 머신으로 실행**: Hyper-V(2세대, 보안 부팅 끔), VirtualBox, KVM 에 ISO 를 연결합니다. 메모리 4GB 이상을 권합니다.
 3. 부트 메뉴에서 **KLinux Live (amd64)** 를 고르면 자동으로 데스크톱에 로그인합니다.
-   - 사용자 `user` / 비밀번호 `live` (Live 기본값. 원격 접속 기능을 켜기 전에 `passwd` 로 꼭 바꾸세요)
+   - 사용자 `user` / 비밀번호 `live` (원격 접속 기능을 켜기 전에 `passwd` 로 꼭 바꾸세요)
 
-> 디스크 설치 프로그램(XFS, 디스크 암호화 지원)은 다음 미리보기에 들어갑니다. 지금 버전은 Live 실행만 됩니다.
-
-## 특징
+### 1.0 미리보기에 들어 있는 것
 
 | 분야 | 내용 |
 |---|---|
 | 한글 | fcitx5 한글 입력기, Noto CJK 폰트, 한국어 로캘, 서울 시간대 |
 | 성능 | zram 압축 스왑, BBR, 장치별 I/O 스케줄러, earlyoom, 저지연 커널 옵션 |
-| 데스크톱 | XFCE 기반 macOS 스타일: 전역 메뉴바, 떠 있는 독, 동그란 창 버튼, 둥근 모서리·흐림 효과 |
+| 데스크톱 | XFCE 기반 macOS 스타일: 전역 메뉴바, 독, 동그란 창 버튼, 둥근 모서리 |
 | 기본 보안 | firewalld 기본 차단, AppArmor, 커널 하드닝, auditd, fail2ban, 자동 보안 업데이트 |
-| 패키지 | Debian `apt` 와 Debian 보안 업데이트를 그대로 사용 |
+| 서버 기능 | `klinux-server`: Cockpit, Podman, KVM, OpenSCAP, fapolicyd, Pacemaker, eBPF, 암호화 정책, Ansible 역할 4개 |
+| Zero Trust | `klinux-zerotrust`: 공개키+OTP, 기본 거부 방화벽·WireGuard 관리망, USBGuard, 감사 규칙 |
 
-## 서버 기능 (`klinux-server`)
+1.0 의 한계: 디스크 설치 프로그램이 없고(Live 전용), 보안 부팅을 켠 채로는 부팅되지 않습니다.
 
-평소에는 꺼져 있고, 필요할 때 켭니다. `klinux-server help` 로 전체 명령을 볼 수 있습니다.
+## 1.1 미리보기에 들어가는 기능 (준비 중)
 
-```bash
-klinux-server status                 # 상태 보기
-sudo klinux-server enable cockpit    # 웹 콘솔 켜기 → https://<주소>:9090
-sudo klinux-server enable kvm        # 가상 머신
-sudo klinux-server scan standard     # OpenSCAP 보안 규정 점검
-sudo klinux-server insights          # 시스템 점검 보고서
-sudo klinux-server crypto FUTURE     # 시스템 전체 암호화 정책
-```
+아래 기능은 만들어서 시험하고 있으며 **지금 받을 수 있는 1.0 에는 없습니다.** 1.1 미리보기와 함께 공개합니다.
 
-| RHEL | KLinux | |
+### 판과 아키텍처
+
+| 판 | amd64 (PC, BIOS+UEFI) | arm64 (ARM 서버·노트북·가상 머신, UEFI) |
 |---|---|---|
-| Cockpit, Podman/Buildah/Skopeo, KVM, firewalld | 같은 프로그램 | 같음 |
-| OpenSCAP, fapolicyd, LUKS, Pacemaker/Corosync, eBPF | 같은 프로그램 | 같음 |
-| Crypto Policies, kpatch, System Roles, Insights, Image Builder | `klinux-crypto-policy`, livepatch 명령, Ansible 역할, lynis+debsecan 보고서, mkosi | 대체 |
-| SELinux | 정책 포함, 기본은 AppArmor (디스크 설치 후 전환) | 선택 |
-| IdM / AD | freeipa-client, sssd, realmd 로 가입 | 클라이언트 |
-| Stratis, VDO | Debian 12 에 없음 → LVM 씬 프로비저닝·스냅샷 | 미지원 |
+| **데스크톱판** | macOS 스타일 데스크톱 + 케이 + 서버 기능 | 같음 (Windows 프로그램은 box64 번역으로 실험 지원) |
+| **서버판** | X Window 없이 서버 기능만 (글자 화면에서도 한글 표시) | 같음 |
 
-## Zero Trust (`klinux-zerotrust`)
+- **Debian 13** 기반 (커널 6.12, OpenSSL 3.5, XFCE 4.20)
+- **디스크 설치 프로그램**: 데스크톱판은 그래픽 설치(Calamares), 서버판은 텍스트 설치. 기본 파일 시스템 Btrfs, 디스크 암호화(LUKS) 선택 가능
+- **보안 부팅(Secure Boot)** 지원 (Microsoft 서명 shim + Debian 서명 GRUB)
 
-```bash
-sudo klinux-zerotrust enable     # 켜기 (기본은 꺼짐)
-sudo klinux-zerotrust status     # 항목별 점검
-sudo klinux-zerotrust disable    # 되돌리기
-```
+### AI 비서 '케이'
 
-켜면 SSH 공개키(또는 짧은 유효기간 인증서)+OTP 2단계 인증, 외부 기본 거부와 WireGuard 관리망, 암호화 정책 FUTURE, sudo 매번 재인증·기록, USBGuard·fapolicyd 허용 목록, 감사 규칙이 함께 적용됩니다.
+- Qwen3-1.7B 를 llama.cpp 로 **이 PC 안에서만** 돌립니다. 대화 내용이 밖으로 나가지 않습니다.
+- **Super+Space** 로 부르고, 터미널·SSH·서버판에서는 **`kei`** (또는 `케이`) 로 대화합니다.
+- 한국어·영어·중국어·일본어로 **듣고(whisper.cpp) 말합니다(espeak-ng)**.
+- KLinux 사용법은 내장 안내서에서 찾아 답하고, 앱 열기·검색·소리·타이머 같은 **허용된 동작만** 합니다. 끄기·다시 시작은 항상 확인합니다.
+- AI·음성 모델(약 1.5GB)은 처음 쓸 때 `klinux-ai setup` 으로 한 번 받습니다.
 
-## 알려진 한계 (미리보기)
+### 보안
 
-- 디스크 설치 프로그램이 아직 없습니다 (Live 전용).
-- 보안 부팅(Secure Boot)을 켠 채로는 부팅되지 않습니다. 가상 머신에서는 보안 부팅을 꺼 주세요.
-- 메뉴 모서리가 아직 각져 있습니다.
-- 서버·Zero Trust 기능은 `sudo klinux-selftest` 로 점검할 수 있으며, 전체 검증은 진행 중입니다.
-- Apple 의 로고·아이콘·글꼴은 쓰지 않습니다. 모양만 비슷한 KLinux 고유 디자인입니다.
+- **FIPS 140-3 검증 모듈**: NIST CMVP 인증서 #5586 의 **OpenSSL FIPS Provider 3.5.9** 를 원본 소스에서 보안 정책대로 빌드해 넣었습니다. `sudo klinux-server fips enable` 로 켭니다.
+  검증된 것은 이 암호화 모듈이며, **KLinux 배포판 전체가 FIPS 인증을 받은 것은 아닙니다.**
+- 시스템 전체 암호화 정책에 `FIPS` 단계 추가, Zero Trust 와 FIPS 동시 사용
+
+### RHEL · SUSE 스타일 서버 기능
+
+| 기능 | KLinux | 명령 |
+|---|---|---|
+| 웹 콘솔·컨테이너·가상화 | Cockpit, Podman/Buildah/Skopeo, KVM | `klinux-server enable cockpit / podman / kvm` |
+| 보안 규정 점검 | OpenSCAP + 실패 항목 **해결 스크립트(bash·Ansible) 자동 생성** | `klinux-server scan standard` |
+| 점검 보고서 (Insights 대체) | lynis + debsecan, **여러 서버 모아 점검**, 케이가 쉬운 말로 설명 | `klinux-server insights / fleet / explain` |
+| 자동화 (System Roles 대체) | Ansible 역할 **14개** (사용자·SSH·암호화/FIPS·인증서·LVM·로그·감사·Podman·패치 …) | `klinux-server roles` |
+| 스냅샷 (SUSE Snapper) | Btrfs + Snapper: 업데이트 전후 자동 스냅샷, **한 명령으로 되돌리기**, **부트 메뉴에서 스냅샷으로 부팅** | `klinux-snapshot last-update-undo` |
+| 글자 화면 설정 (SUSE YaST) | 키보드로 쓰는 관리 화면 (서버판·SSH) | `sudo klinux-setup` |
+| 무인 설치 (AutoYaST) | 여러 대를 같은 설정으로 설치하는 파일 생성 | `klinux-server autoinstall` |
+| 저장소 | **Stratis**(원본에서 빌드), **VDO**(중복 제거·압축), LVM 씬 프로비저닝 | `klinux-server enable stratis` |
+| 고가용성 | Pacemaker/Corosync + OCFS2·DRBD·SBD | `klinux-server enable cluster` |
+| Windows 프로그램 (ReactOS 처럼) | .exe 더블클릭 → 처음 한 번 Wine 설치 후 실행 | `klinux-server enable windows` |
+
+## 직접 빌드하기
+
+ISO 를 만드는 설정과 스크립트(Debian live-build, Docker 로 빌드)는 별도 프로젝트로 관리합니다. 빌드 방법은 강의에서 단계별로 설명합니다.
 
 ## 라이선스
 
-KLinux 는 Debian 12 패키지로 구성되며, 포함된 각 소프트웨어는 해당 프로젝트의 라이선스를 따릅니다.
+KLinux 는 Debian 패키지로 구성되며, 포함된 각 소프트웨어는 해당 프로젝트의 라이선스를 따릅니다.
+원본에서 빌드해 넣은 구성 요소: OpenSSL FIPS Provider (Apache-2.0), llama.cpp·whisper.cpp (MIT), Qwen3 (Apache-2.0), Stratis (MPL-2.0 / Apache-2.0), grub-btrfs (GPL-3.0).
