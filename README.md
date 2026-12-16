@@ -15,14 +15,18 @@ KLinux is a Debian-based Linux distribution that bundles a Korean-first environm
 
 | Version | Base | Status | Contents |
 |---|---|---|---|
-| **1.1 preview** | Debian 13 (trixie) | **Desktop and Server x86_64 available now** · ARM64 coming soon | Disk installer, two desktop looks, FIPS 140-3 module, AI assistant K and more ([below](#coming-in-the-11-preview-in-preparation)) |
+| **1.1 preview** | Debian 13 (trixie) | **Desktop x86_64, Server x86_64 and ARM64 available now** · ARM64 desktop coming soon | Disk installer, two desktop looks, FIPS 140-3 module, AI assistant K and more ([below](#coming-in-the-11-preview-in-preparation)) |
 | **1.0 preview** | Debian 12 (bookworm) | End of life (superseded by 1.1) | PC (amd64) desktop Live ISO |
 
 ## Download
 
 **1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (about 2.0 GB, includes K; its AI model is downloaded on first use)
 
-**1.1 preview, Server x86_64:** same page — `KLinux-20261215-2223-server-amd64.iso` (about 1.8 GB, no graphical desktop, text installer). Check both with `SHA256SUMS`.
+**1.1 preview, Server x86_64:** same page — `KLinux-20261215-2223-server-amd64.iso` (about 1.8 GB, no graphical desktop, text installer). 
+
+**1.1 preview, Server ARM64 (UEFI):** same page — `KLinux-20261216-0057-server-arm64.iso` (about 1.9 GB), with the ARM build of K's AI engine.
+
+Check every file with `SHA256SUMS`.
 
 **Docker image (server tools, x86_64 and ARM64):** [lyhdra99/klinux](https://hub.docker.com/r/lyhdra99/klinux) — Debian 13 with the KLinux commands, OpenSCAP, Ansible and lynis.
 
@@ -73,7 +77,7 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 
 ## Coming in the 1.1 preview (in preparation)
 
-**The Desktop (with K) and Server builds of 1.1 for x86_64 are available now.** ARM64 builds follow.
+**The Desktop (with K) and Server builds of 1.1 for x86_64, and the Server build for ARM64, are available now.** The ARM64 desktop follows.
 
 ### Editions and architectures
 

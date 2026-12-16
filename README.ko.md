@@ -15,14 +15,18 @@ KLinux는 Debian을 바탕으로 한국어 환경, 단정한 데스크톱, 기�
 
 | 버전 | 기반 | 상태 | 내용 |
 |---|---|---|---|
-| **1.1 미리보기** | Debian 13 (trixie) | **데스크톱판·서버판 x86_64 지금 받을 수 있음** · ARM64 곧 공개 | 디스크 설치, 두 가지 화면 모양, FIPS 140-3 모듈, AI 비서 케이 등 ([아래](#11-미리보기에-들어가는-기능-준비-중)) |
+| **1.1 미리보기** | Debian 13 (trixie) | **데스크톱판 x86_64, 서버판 x86_64·ARM64 지금 받을 수 있음** · ARM64 데스크톱판 곧 공개 | 디스크 설치, 두 가지 화면 모양, FIPS 140-3 모듈, AI 비서 케이 등 ([아래](#11-미리보기에-들어가는-기능-준비-중)) |
 | **1.0 미리보기** | Debian 12 (bookworm) | 지원 종료 (1.1 로 대체) | PC(amd64) 데스크톱 Live ISO |
 
 ## 다운로드
 
 **1.1 미리보기 데스크톱판 x86_64 (권장):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (약 2.0GB, 케이 포함. AI 모델은 처음 쓸 때 받음)
 
-**1.1 미리보기 서버판 x86_64:** 같은 페이지 — `KLinux-20261215-2223-server-amd64.iso` (약 1.8GB, 그래픽 데스크톱 없음, 글자 화면 설치 프로그램). 두 파일 모두 `SHA256SUMS` 로 확인.
+**1.1 미리보기 서버판 x86_64:** 같은 페이지 — `KLinux-20261215-2223-server-amd64.iso` (약 1.8GB, 그래픽 데스크톱 없음, 글자 화면 설치 프로그램). 
+
+**1.1 미리보기 서버판 ARM64 (UEFI):** 같은 페이지 — `KLinux-20261216-0057-server-arm64.iso` (약 1.9GB), 케이 AI 엔진도 ARM 용으로 들어 있음.
+
+모든 파일은 `SHA256SUMS` 로 확인.
 
 **Docker 이미지 (서버 도구, x86_64·ARM64):** [lyhdra99/klinux](https://hub.docker.com/r/lyhdra99/klinux) — Debian 13 에 KLinux 명령, OpenSCAP, Ansible, lynis 를 담았습니다.
 
@@ -73,7 +77,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 
 ## 1.1 미리보기에 들어가는 기능 (준비 중)
 
-**1.1 데스크톱판(케이 포함)과 서버판 x86_64 를 지금 받을 수 있습니다.** ARM64 판은 이어서 공개합니다.
+**1.1 데스크톱판(케이 포함)·서버판 x86_64 와 서버판 ARM64 를 지금 받을 수 있습니다.** ARM64 데스크톱판은 이어서 공개합니다.
 
 ### 판과 아키텍처
 
