@@ -15,7 +15,7 @@ KLinux is a Debian-based Linux distribution that bundles a Korean-first environm
 
 | Version | Base | Status | Contents |
 |---|---|---|---|
-| **1.1 preview** | Debian 13 (trixie) | **Desktop x86_64, Server x86_64 and ARM64 available now** · ARM64 desktop coming soon | Disk installer, two desktop looks, FIPS 140-3 module, AI assistant K and more ([below](#coming-in-the-11-preview-in-preparation)) |
+| **1.1 preview** | Debian 13 (trixie) | **Available now: Desktop and Server, x86_64 and ARM64** | Disk installer, two desktop looks, FIPS 140-3 module, AI assistant K and more ([below](#coming-in-the-11-preview-in-preparation)) |
 | **1.0 preview** | Debian 12 (bookworm) | End of life (superseded by 1.1) | PC (amd64) desktop Live ISO |
 
 ## Download
@@ -25,6 +25,8 @@ KLinux is a Debian-based Linux distribution that bundles a Korean-first environm
 **1.1 preview, Server x86_64:** same page — `KLinux-20261215-2223-server-amd64.iso` (about 1.8 GB, no graphical desktop, text installer). 
 
 **1.1 preview, Server ARM64 (UEFI):** same page — `KLinux-20261216-0057-server-arm64.iso` (about 1.9 GB), with the ARM build of K's AI engine.
+
+**1.1 preview, Desktop ARM64 (UEFI):** same page — `KLinux-20261216-0114-desktop-arm64.iso` (about 2.1 GB). ARM64 builds were boot-tested in QEMU, not yet on real ARM hardware.
 
 Check every file with `SHA256SUMS`.
 
@@ -77,7 +79,7 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 
 ## Coming in the 1.1 preview (in preparation)
 
-**The Desktop (with K) and Server builds of 1.1 for x86_64, and the Server build for ARM64, are available now.** The ARM64 desktop follows.
+**All 1.1 builds are available now: Desktop (with K) and Server, for x86_64 and ARM64.**
 
 ### Editions and architectures
 
