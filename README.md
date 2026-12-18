@@ -3,7 +3,7 @@
 **English** | [한국어](README.ko.md)
 
 **A light, tidy desktop with solid server features.**
-KLinux is a Debian-based Linux distribution that bundles a Korean-first environment, a clean desktop, enterprise server features, Zero Trust security, and **K (케이)**, an AI assistant that runs entirely on your own PC.
+KLinux is a Debian-based Linux distribution that bundles a Korean-first environment, a clean desktop, enterprise server features, Zero Trust security, plus **K (케이)**, an AI assistant, and **A (에이)**, a coding assistant, both running entirely on your own PC.
 
 > ⚠️ **Development preview.** Use it for testing only. It is not yet recommended for production servers or PCs with important data.
 
@@ -20,9 +20,9 @@ KLinux is a Debian-based Linux distribution that bundles a Korean-first environm
 
 ## Download
 
-**1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (about 2.0 GB, includes K; its AI model is downloaded on first use)
+**1.1 preview, Desktop x86_64 (recommended):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261217-2225-desktop-amd64.iso` (about 2.0 GB, includes K and A; its AI model is downloaded on first use)
 
-**1.1 preview, Server x86_64:** same page — `KLinux-20261215-2223-server-amd64.iso` (about 1.8 GB, no graphical desktop, text installer). 
+**1.1 preview, Server x86_64:** same page — `KLinux-20261217-2240-server-amd64.iso` (about 1.8 GB, no graphical desktop, text installer). 
 
 **1.1 preview, Server ARM64 (UEFI):** same page — `KLinux-20261216-0057-server-arm64.iso` (about 1.9 GB), with the ARM build of K's AI engine.
 
@@ -71,7 +71,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 | Korean | fcitx5 Hangul input, Noto CJK fonts, Korean locale, Seoul time zone |
 | Performance | zram compressed swap, BBR, per-device I/O scheduler, earlyoom, low-latency kernel options |
 | Desktop | XFCE-based: global menu bar, dock, round window buttons, rounded corners |
-| Base security | firewalld deny-by-default, AppArmor, kernel hardening, auditd, fail2ban, automatic security updates |
+| Base security | firewalld deny-by-default, AppArmor (enforced profiles for web servers and the AI engine, `klinux-server mac`), kernel hardening, auditd, fail2ban, automatic security updates |
 | Server features | `klinux-server`: Cockpit, Podman, KVM, OpenSCAP, fapolicyd, Pacemaker, eBPF, crypto policies, 4 Ansible roles |
 | Zero Trust | `klinux-zerotrust`: public key + OTP, deny-by-default firewall and WireGuard management network, USBGuard, audit rules |
 
@@ -101,6 +101,14 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 - Writing mode: `kei --spell` (spelling correction), plus `kei --lecture` (lecture style) and `kei --formal` (formal English, Chinese, Japanese) as beta, using a separate small model (Qwen2.5-1.5B, downloaded with `klinux-ai setup write`).
 - The AI and voice models (about 1.5 GB) are downloaded once on first use with `klinux-ai setup`.
 
+### Coding assistant A
+
+- Runs Qwen2.5-Coder-Instruct (Apache-2.0) with llama.cpp **only on your PC**. 1.5B by default (about 1.1 GB); with 8 GB of RAM or more you can pick 7B (about 4.7 GB).
+- Open the window with **Super+A**; in a terminal, over SSH or on the server edition, ask with **`ei`** (or `에이`): `cat app.py | ei "explain this"`, `ei -f app.py "find bugs"`, `ei --cmd "find files changed yesterday"`.
+- A **only shows** code and commands; it never runs them.
+- Editor integration: `klinux-code editor` prints a Continue config for VS Code / VSCodium (OpenAI-compatible `/v1`, autocompletion `/infill`).
+- The model is downloaded once with `klinux-code setup` (`klinux-code setup large` for 7B) from Qwen's official repository and checked with SHA256.
+
 ### Desktop conveniences
 
 | Feature | Details | Command |
@@ -108,7 +116,7 @@ Limits of 1.0: no disk installer (Live only), and it does not boot with Secure B
 | Look | Two looks switched with one command: top menu bar and dock (WhiteSur theme), or bottom taskbar and start menu (Fluent theme). A chooser appears after installation | `klinux-look mac / windows` |
 | App store | Debian packages + Flathub apps in one place; Snap apps can be added in one step | `klinux-store`, `sudo klinux-store snap` |
 | Power | Performance on AC power, power saving on battery, switched automatically | `klinux-power` |
-| Devices | Bluetooth and network printers/scanners work out of the box | |
+| Devices and connectivity | Bluetooth, NFC card readers (libnfc, pcscd), LTE/5G modems (ModemManager), serial and CAN devices, network printers/scanners work out of the box (Bluetooth is off on the server edition) | |
 | Personal backup | Encrypted, deduplicated backups to an external disk or NAS; restore a single file | `klinux-backup init / now / restore` |
 | Firmware and disks | BIOS/SSD firmware updates, early warning of failing disks | `fwupdmgr`, `smartctl` |
 | Remote desktop | Connect with Windows "Remote Desktop Connection" (off by default) | `sudo klinux-server enable rdp` |
