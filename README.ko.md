@@ -3,7 +3,7 @@
 [English](README.md) | **한국어**
 
 **가볍고 단정한 데스크톱, 든든한 서버 기능.**
-KLinux는 Debian을 바탕으로 한국어 환경, 단정한 데스크톱, 기업용 서버 기능, Zero Trust 보안, 그리고 이 PC 안에서만 동작하는 AI 비서 **케이**를 한데 묶은 리눅스 배포판입니다.
+KLinux는 Debian을 바탕으로 한국어 환경, 단정한 데스크톱, 기업용 서버 기능, Zero Trust 보안, 그리고 이 PC 안에서만 동작하는 AI 비서 **케이**와 코딩 비서 **에이**를 한데 묶은 리눅스 배포판입니다.
 
 > ⚠️ **개발 중 미리보기(Preview)** 입니다. 시험용으로만 쓰세요. 실제 업무 서버나 중요한 데이터가 있는 PC에는 아직 권하지 않습니다.
 
@@ -20,9 +20,9 @@ KLinux는 Debian을 바탕으로 한국어 환경, 단정한 데스크톱, 기�
 
 ## 다운로드
 
-**1.1 미리보기 데스크톱판 x86_64 (권장):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261215-2131-desktop-amd64.iso` (약 2.0GB, 케이 포함. AI 모델은 처음 쓸 때 받음)
+**1.1 미리보기 데스크톱판 x86_64 (권장):** [Releases → v1.1-preview](https://github.com/leeyonghe/klinux/releases/tag/v1.1-preview) — `KLinux-20261217-2225-desktop-amd64.iso` (약 2.0GB, 케이·에이 포함. AI 모델은 처음 쓸 때 받음)
 
-**1.1 미리보기 서버판 x86_64:** 같은 페이지 — `KLinux-20261215-2223-server-amd64.iso` (약 1.8GB, 그래픽 데스크톱 없음, 글자 화면 설치 프로그램). 
+**1.1 미리보기 서버판 x86_64:** 같은 페이지 — `KLinux-20261217-2240-server-amd64.iso` (약 1.8GB, 그래픽 데스크톱 없음, 글자 화면 설치 프로그램). 
 
 **1.1 미리보기 서버판 ARM64 (UEFI):** 같은 페이지 — `KLinux-20261216-0057-server-arm64.iso` (약 1.9GB), 케이 AI 엔진도 ARM 용으로 들어 있음.
 
@@ -71,7 +71,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 | 한글 | fcitx5 한글 입력기, Noto CJK 폰트, 한국어 로캘, 서울 시간대 |
 | 성능 | zram 압축 스왑, BBR, 장치별 I/O 스케줄러, earlyoom, 저지연 커널 옵션 |
 | 데스크톱 | XFCE 기반: 전역 메뉴바, 독, 동그란 창 버튼, 둥근 모서리 |
-| 기본 보안 | firewalld 기본 차단, AppArmor, 커널 하드닝, auditd, fail2ban, 자동 보안 업데이트 |
+| 기본 보안 | firewalld 기본 차단, AppArmor (웹 서버·AI 엔진 강제 정책, `klinux-server mac`), 커널 하드닝, auditd, fail2ban, 자동 보안 업데이트 |
 | 서버 기능 | `klinux-server`: Cockpit, Podman, KVM, OpenSCAP, fapolicyd, Pacemaker, eBPF, 암호화 정책, Ansible 역할 4개 |
 | Zero Trust | `klinux-zerotrust`: 공개키+OTP, 기본 거부 방화벽·WireGuard 관리망, USBGuard, 감사 규칙 |
 
@@ -101,6 +101,14 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 - 글쓰기 모드: `kei --spell`(맞춤법 고치기). `kei --lecture`(강의 문체)와 `kei --formal`(영어·중국어·일본어 격식체)은 베타입니다. 작은 글쓰기 전용 모델(Qwen2.5-1.5B)을 `klinux-ai setup write` 로 받아 씁니다.
 - AI·음성 모델(약 1.5GB)은 처음 쓸 때 `klinux-ai setup` 으로 한 번 받습니다.
 
+### 코딩 비서 '에이'
+
+- Qwen2.5-Coder-Instruct(Apache-2.0)를 llama.cpp 로 **이 PC 안에서만** 돌립니다. 기본은 1.5B(약 1.1GB), 메모리 8GB 이상이면 7B(약 4.7GB)도 고를 수 있습니다.
+- **Super+A** 로 창을 열고, 터미널·SSH·서버판에서는 **`ei`** (또는 `에이`) 로 묻습니다. `cat app.py | ei "설명해 줘"`, `ei -f app.py "버그 찾아 줘"`, `ei --cmd "어제 바뀐 파일 찾기"`.
+- 에이는 코드와 명령을 **보여 주기만** 하고 스스로 실행하지 않습니다.
+- 편집기 연결: `klinux-code editor` 가 VS Code·VSCodium 의 Continue 설정(OpenAI 호환 `/v1`, 자동 완성 `/infill`)을 보여 줍니다.
+- 모델은 처음 한 번 `klinux-code setup` (7B 는 `klinux-code setup large`) 으로 받고, Qwen 공식 저장소 파일을 SHA256 으로 확인합니다.
+
 ### 데스크톱 편의 기능
 
 | 기능 | 내용 | 명령 |
@@ -108,7 +116,7 @@ Get-FileHash .\KLinux-*-amd64.iso -Algorithm SHA256      # Windows PowerShell
 | 화면 모양 | 위쪽 메뉴바·독 모양(WhiteSur 테마)과 아래쪽 작업 표시줄·시작 메뉴 모양(Fluent 테마)을 명령 하나로 전환. 설치 뒤 처음 로그인하면 고르는 창이 뜸 | `klinux-look mac / windows` |
 | 앱 스토어 | Debian 패키지 + Flathub 앱을 한 화면에서. Snap 앱도 한 번에 추가 | `klinux-store`, `sudo klinux-store snap` |
 | 전원 관리 | 전원 연결: 성능 / 배터리: 절전 자동 전환 | `klinux-power` |
-| 주변 기기 | 블루투스, 네트워크 프린터·스캐너 기본 사용 가능 | |
+| 주변 기기·통신 | 블루투스, NFC 카드 리더(libnfc·pcscd), LTE/5G 모뎀(ModemManager), 직렬·CAN 장치, 네트워크 프린터·스캐너 기본 사용 가능 (서버판은 블루투스 꺼짐) | |
 | 개인 파일 백업 | 외장 디스크·NAS 에 암호화·중복 제거 백업, 파일 하나만 복원 | `klinux-backup init / now / restore` |
 | 펌웨어·디스크 | BIOS·SSD 펌웨어 업데이트, 디스크 고장 예고 알림 | `fwupdmgr`, `smartctl` |
 | 원격 데스크톱 | Windows '원격 데스크톱 연결'로 접속 (기본 꺼짐) | `sudo klinux-server enable rdp` |
